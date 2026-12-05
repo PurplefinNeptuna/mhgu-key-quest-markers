@@ -15,6 +15,8 @@
   "runtime_test": "r36 loaded on MHGU Recomp with the installed candidate NRO; the user reports it working, unitemized. See EVIDENCE.json.",
   "runtime_active": true,
   "gamebanana": {
+    "compact_html": true,
+    "collapsible": true,
     "ai_code": {
       "used": true,
       "software": [
