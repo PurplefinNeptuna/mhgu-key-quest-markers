@@ -349,12 +349,8 @@ fn create(row: Row, dti: &MtDti) -> Result<u32, u32> {
     if memory::word(object + 0x104).ok_or(5u32)? == 0 {
         return Err(5);
     }
-    // Both builds use the same 32px native quad; only the atlas crop differs.
-    let rect = if cfg!(kqm_small_mark) {
-        [342f32, 0., 372., 30.]
-    } else {
-        [136f32, 344., 198., 406.]
-    };
+    // The emblem's crop in the native atlas, drawn on a 32px quad.
+    let rect = [136f32, 344., 198., 406.];
     let f: unsafe extern "C" fn(u32, *const f32) =
         unsafe { core::mem::transmute((base() + 0xa4fb58) as usize) };
     unsafe { f(object, rect.as_ptr()) };

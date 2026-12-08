@@ -4,7 +4,7 @@ import re
 import struct
 import subprocess
 from pathlib import Path
-from paths import BUILD_ROOT, CONFIG, SMALL_MARK, input_path
+from paths import BUILD_ROOT, CONFIG, input_path
 from verify import symbols
 from mhgu_binary import Nro, main_image
 from gui_layout import Gui
@@ -60,7 +60,7 @@ TITLE_CRC = struct.unpack_from('<I', row_objects[4], 20)[0]
 # Derive the fixture's title class from the real resource.
 assert TITLE_CRC == 0x2fb82eae
 UNUSED_TEXT_DTI = DATA+0x25800
-UV = (342., 0., 372., 30.) if SMALL_MARK == '1' else (136., 344., 198., 406.)
+UV = (136., 344., 198., 406.)
 KEY_COLOR, URGENT_COLOR, COMPLETED_COLOR, UNLOCKS_COLOR, REWARD_COLOR = (
     0xff056300, 0xff0000a3, 0xff808080, 0xffc23200, 0xff007fff)
 

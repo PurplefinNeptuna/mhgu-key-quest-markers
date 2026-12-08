@@ -55,12 +55,6 @@ release approval. Run the full coordinator `check` before committing
 distribution work. A different runtime needs a new version and separate
 validation and acceptance.
 
-`KQM_SMALL_MARK=1` builds the archived small-emblem comparison variant
-(`-small` version suffix, separate build/work paths). It exists only to reproduce
-historical comparisons; ready-release packaging rejects it. The pinned converter
-does not accept Cargo feature arguments, so build.rs emits a checked cfg from
-this one environment flag.
-
 ## Badge policy and colours
 
 | Badge | Ordinal | Default | Meaning |
@@ -234,7 +228,7 @@ in-game pixels, clipping or gameplay acceptance.
 
 The package check rejects any ARC payload. Protected quest, completion and progression records stay unchanged in every fixture. Pixel rendering and the game's actual query results still need a manual trial.
 
-Gameplay with and without HD was accepted on r17 (`build/key-quest-markers/candidates/r17/`); see `EVIDENCE.json`.
+Gameplay with and without HD was accepted on r17; see `EVIDENCE.json`.
 
 ## Checks still open
 

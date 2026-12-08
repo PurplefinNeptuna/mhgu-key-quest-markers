@@ -3,7 +3,8 @@
 import argparse, hashlib, json, os, shutil, subprocess, sys, zipfile, zlib
 from html import escape
 from pathlib import Path
-from paths import MOD, ROOT, CONFIG, BUILD_ROOT, WORK_ROOT, CARGO_TARGET, PYTHON, VERSION, SMALL_MARK, QUEST_LISTS, input_path
+from paths import MOD, ROOT, CONFIG, BUILD_ROOT, WORK_ROOT, CARGO_TARGET, PYTHON, VERSION,\
+    QUEST_LISTS, input_path
 
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def source_hashes():
@@ -18,7 +19,9 @@ def record(name, value):
     (BUILD_ROOT/name).write_text(json.dumps(value,indent=2)+'\n')
 def run(args, **kw): subprocess.run(list(map(str,args)),check=True,**kw)
 def environment():
-    env=os.environ.copy();env.update(KQM_SMALL_MARK=SMALL_MARK,KQM_VERSION=VERSION,KQM_QUEST_LISTS=str(QUEST_LISTS));runtime=ROOT/'tools/mhgu-dti-dumper'
+    env=os.environ.copy()
+    env.update(KQM_VERSION=VERSION,KQM_QUEST_LISTS=str(QUEST_LISTS))
+    runtime=ROOT/'tools/mhgu-dti-dumper'
     rust=Path(CONFIG.get('rust_bin',runtime/'rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin'))
     compiler=CONFIG.get('devkitarm') or env.get('DEVKITARM')
     if not compiler: raise ValueError('Set devkitarm in build.local.json or DEVKITARM')
@@ -100,7 +103,6 @@ def verify(): run([PYTHON,MOD/'scripts/verify.py'])
 def package():
     spec=json.loads((MOD/'DISTRIBUTION.json').read_text())
     if spec['status'] in ('READY_TO_DISTRIBUTE','PUBLISHED'):
-        if SMALL_MARK=='1': raise ValueError('Small-emblem comparisons are archived; only the original emblem is released')
         verify()
         # Promote pinned accepted bytes through the existing distribution engine;
         # do not rewrite the original candidate or rebuild the tested runtime.
