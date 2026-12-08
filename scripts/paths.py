@@ -17,7 +17,7 @@ if SMALL_MARK not in ('0','1'): raise ValueError('KQM_SMALL_MARK must be 0 or 1'
 VERSION='r36-small' if SMALL_MARK=='1' else 'r36'
 BUILD_ROOT=ROOT/('build/key-quest-markers/candidates/'+VERSION)
 WORK_ROOT=ROOT/('work/key-quest-markers/candidates/'+VERSION)
-CARGO_TARGET=WORK_ROOT/'cargo-target'
+CARGO_TARGET=ROOT/('work/key-quest-markers/cargo-target'+('-small' if SMALL_MARK=='1' else ''))
 QUEST_LISTS=WORK_ROOT/'quest_lists.rs'
 FORGE=MOD/'vendor/forge-rs'
 DEPS=MOD/'vendor'
