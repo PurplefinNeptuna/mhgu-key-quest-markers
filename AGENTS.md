@@ -39,8 +39,8 @@ publish or push implicitly. Preserve accepted artifacts and unrelated edits.
 Target upstream Forge 1.5.1, native ARM32 Hook 24 and the actual 70-byte metadata
 record. Do not restore retired custom loader shims or patches.
 
-r17 works with the base game and optional MHGU HD Project (user-confirmed
-2026-10-15). The copied English HD common archive is a build fixture, not a
+The mod works with the base game and with the optional MHGU HD Project.
+The copied English HD common archive is a build fixture, not a
 runtime requirement. See EVIDENCE.json. User guides call badge colors Green,
 Red and Gray. Keep Gathering/objective source labels in research records.
 Write key quest and urgent quest in full. Settings descriptions explain what
