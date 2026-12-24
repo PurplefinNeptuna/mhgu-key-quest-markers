@@ -40,9 +40,9 @@ A quest on the build-time urgent key list (non-key quests a Village urgent needs
 see DEVELOPMENT.md "Quest lists") takes its tier as category while the Village tier
 equals it (`urgent_chain` in core), so it follows the same key rules there.
 
-An active urgent badge (ordinal 3) requires the rank-up urgent flag, membership in the actual counter's
-offered set, current availability and the native prerequisite counter. Completed
-urgents are grey. Inactive/old urgents are grey even if unfinished. Multiple offered
+An ordinary rank-up urgent needs its flag, offered ID, availability and completed prerequisites.
+Groups 47 through 54 use the special encounter rule below.
+Completed or inactive urgents default to gray. Multiple offered
 IDs are evaluated independently. This handles special Village phases involving
 601 and 1005 without guessing a category from stage. Incomplete selector pools,
 static rank ranges and the separate +0x200 UI bitfield are not used as availability.
@@ -84,7 +84,7 @@ Native root/array/descriptor fields are:
 New storage is allocated through the cGUIObjTexture DTI's MT allocator
 (`MtDti::getAllocator`, main+0x7aa47c; allocator vft +0x20 alloc/+0x34 free).
 The standalone native constructor at main+0xa4f60c runs only after a checked
-304-byte aligned allocation. The Texture DTI has three virtual slots; +0x0c is
+304-byte allocation aligned to 16 bytes. The Texture DTI has three virtual slots; +0x0c is
 null, so forge-rs's generic instantiate wrapper does not apply to this game class. Failed unpublished objects are destroyed/freed by
 scoped guards. Forge's DTI new wrapper returns a long-lived mutable reference;
 the checked raw call keeps native ownership and borrowing local instead.
@@ -134,10 +134,11 @@ The row prologue displaces `e92d4ff0` (PUSH r4-r11,lr), `e24dd004` (SUB sp,sp,#4
 The parent uses the same PUSH followed by `e24dd06c` (SUB sp,sp,#108). Both are
 position independent and contain no GE/NZCVQ operations. Each Forge trampoline
 must contain its original eight bytes, `e51ff004` literal LDR pc, and target+8.
-All forty supporting windows are checked against original executable bytes.
+The installer checks all 49 signature records of 32 bytes, including both entries.
+The list repeats 0xa38ffc. The core matcher allows a Forge pair only over the first eight bytes.
 Installation validates both trampolines and redirects, flushes code caches and
 publishes active state only after both hooks succeed. The hooks use two 16-byte
-slots in Forge's shared 16 KiB CodeMemory pool. No additional hook engine exists.
+slots in Forge's shared pool of up to two 16 KiB chunks. No additional hook engine exists.
 
 The row typed callback forwards r0..r3 and three stack arguments. Unicorn runs
 the compiled NRO with clobbering original doubles for all sixteen incoming GE
