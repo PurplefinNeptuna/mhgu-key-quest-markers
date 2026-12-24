@@ -28,7 +28,7 @@ original NSO because the imported database contains one changed text byte.
 | Village prerequisite counter `0x3b1a18` | Bit zero means required groups satisfied. Alternative byte 1..11 groups quests into interchangeable requirements. |
 | Hub/G prerequisite counter `0x3b1d70` | Total/completed category tier +10, tiers 1..13. Empty key-free G-entry tier 8 has total zero. |
 | Group records | sQuest +0xb4 resource, count +0x64, records +0x6c, stride12. ID +4, category/alternative bytes +8/+9. |
-| Rank-up urgent identity | cQuestData +0x10c bit zero agrees with group categories 24..46. Loader 0x37539c reads this u16; resource correlation matches 28 urgents among 1,302 records. |
+| Rank-up urgent identity | Loader 0x37539c reads the u16 at cQuestData +0x10c. Its bit zero matches group categories 24..46. |
 | Native GUI identity/visibility/color | 0x546f28 / 0x56e530 / 0x56e6fc. The setters take four integer arguments and change native visibility/all four vertex colors. |
 
 Key relevance compares the actual progression tier with the quest's native group
@@ -39,6 +39,12 @@ own progression domain must be known; an unknown tier hides an unfinished key.
 A quest on the build-time urgent key list (non-key quests a Village urgent needs,
 see DEVELOPMENT.md "Quest lists") takes its tier as category while the Village tier
 equals it (`urgent_chain` in core), so it follows the same key rules there.
+
+The base quest_group resource has 1,509 seven-byte rows, including repeated IDs. The live records are 12 bytes.
+The adapter rejects a count outside 1..4,096. It rechecks the resource, count and array before publishing eight badges.
+For a reward pool, count only completed members with known groups. At the required count that pool stops qualifying.
+A hidden active kind can fall through to Reward or Unlocks. A completed badge stays gray if any kind shows,
+unless kept_colour restores the original kind for actual completion or a satisfied alternative.
 
 An ordinary rank-up urgent needs its flag, offered ID, availability and completed prerequisites.
 Groups 47 through 54 use the special encounter rule below.
